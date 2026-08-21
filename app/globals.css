@@ -7,12 +7,12 @@ html {
 }
 
 body {
-  background-color: #12112B;
+  background-color:  #C9A24B;
   color: #F4EFE1;
 }
 
 ::selection {
-  background: #C9A24B;
+  background: #12112B;
   color: #12112B;
 }
 

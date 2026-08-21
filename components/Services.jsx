@@ -33,7 +33,7 @@ const SERVICES = [
 
 export default function Services() {
   return (
-    <section id="services" className="relative bg-night py-24 md:py-32">
+    <section id="services" className="relative py-24 md:py-32">
       <div className="max-w-6xl mx-auto px-6 md:px-8">
         <div className="max-w-xl">
           <p className="font-mono text-xs tracking-[0.3em] uppercase text-gold mb-4">

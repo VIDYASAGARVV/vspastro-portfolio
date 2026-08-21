@@ -29,8 +29,7 @@ const REVIEWS = [
 
 export default function Reviews() {
   return (
-    <section id="reviews" className="relative bg-elevated py-24 md:py-32 overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-gold/5 blur-3xl" />
+    <section id="reviews" className="relative bg-elevated/55 backdrop-blur-sm py-24 md:py-32 overflow-hidden">
 
       <div className="relative max-w-6xl mx-auto px-6 md:px-8">
         <div className="max-w-xl mx-auto text-center">
@@ -38,7 +37,7 @@ export default function Reviews() {
             క్లయింట్ అభిప్రాయాలు
           </p>
           <h2 className="font-teluguDisplay text-3xl md:text-4xl text-ivory leading-snug">
-            వందలాది మంది <span className="text-gold">నమ్మకం</span>
+            వేలాది మంది <span className="text-gold">నమ్మకం</span>
           </h2>
         </div>
 

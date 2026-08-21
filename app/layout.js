@@ -2,6 +2,7 @@ import { Fraunces, Inter, Noto_Sans_Telugu, Tiro_Telugu, JetBrains_Mono } from "
 import "./globals.css";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import GalaxyBackground from "@/components/GalaxyBackground";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -48,7 +49,8 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="te" className={`${fraunces.variable} ${inter.variable} ${notoTelugu.variable} ${tiroTelugu.variable} ${jetbrains.variable}`}>
-      <body className="font-teluguBody antialiased overflow-x-hidden">
+      <body className="font-teluguBody antialiased overflow-x-hidden relative">
+        <GalaxyBackground />
         {children}
         <WhatsAppFloat />
         <MobileBottomNav />

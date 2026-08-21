@@ -6,13 +6,8 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[100svh] flex items-center pt-24 pb-16 md:pt-28 overflow-hidden bg-night"
+      className="relative min-h-[100svh] flex items-center pt-24 pb-16 md:pt-28 overflow-hidden"
     >
-      {/* Ambient star field */}
-      <div className="absolute inset-0 star-field opacity-40" />
-      <div className="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full bg-gold/10 blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-[380px] h-[380px] rounded-full bg-vermilion/10 blur-3xl" />
-
       <div className="relative max-w-6xl mx-auto w-full px-6 md:px-8 grid md:grid-cols-2 gap-14 items-center">
         <div className="animate-riseIn">
           <p className="font-mono text-xs tracking-[0.3em] uppercase text-gold mb-5">
@@ -51,7 +46,7 @@ export default function Hero() {
           <div className="mt-10 flex items-center gap-8">
             <Stat value="6+" label="సంవత్సరాల అనుభవం" />
             <div className="w-px h-10 bg-line" />
-            <Stat value="500+" label="సంతృప్త క్లయింట్లు" />
+            <Stat value="499+" label="సంతృప్త క్లయింట్లు" />
             <div className="w-px h-10 bg-line" />
             <Stat value="12" label="రాశి విశ్లేషణలు" />
           </div>

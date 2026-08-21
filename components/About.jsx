@@ -21,7 +21,7 @@ const POINTS = [
 
 export default function About() {
   return (
-    <section id="about" className="relative bg-elevated py-24 md:py-32">
+    <section id="about" className="relative bg-elevated/55 backdrop-blur-sm py-24 md:py-32">
       <div className="max-w-6xl mx-auto px-6 md:px-8 grid md:grid-cols-[0.85fr_1fr] gap-16 items-center">
         <div className="relative order-2 md:order-1 flex justify-center">
           <RasiChart size={280} highlight="1" className="opacity-90" />
@@ -35,7 +35,7 @@ export default function About() {
             గ్రహాల భాష తెలిసిన <span className="text-gold">గురువు</span>
           </h2>
           <p className="mt-6 font-teluguBody text-muted leading-relaxed">
-            VSP జ్యోతిష్యం 20019 నుండి వేలాది కుటుంబాలకు జాతక విశ్లేషణ, వివాహ
+            VSP జ్యోతిష్యం 2019 నుండి వేలాది కుటుంబాలకు జాతక విశ్లేషణ, వివాహ
             పొంతన, వాస్తు సలహాలు అందిస్తూ వస్తోంది. సాంప్రదాయ వేదాంగ జ్యోతిష్య
             సూత్రాలను ఆధునిక జీవన శైలికి తగినట్టుగా వివరించడం మా ప్రత్యేకత.
             ప్రతి జాతకాన్ని వ్యక్తిగత శ్రద్ధతో, ఓపికగా విశ్లేషించి, అర్థమయ్యే

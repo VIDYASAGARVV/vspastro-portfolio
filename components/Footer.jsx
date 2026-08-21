@@ -3,13 +3,13 @@ import { siteConfig } from "@/lib/site-config";
 
 export default function Footer() {
   return (
-    <footer id="footer" className="relative bg-night border-t border-line pt-16 pb-28 md:pb-10">
+    <footer id="footer" className="relative bg-night/70 backdrop-blur-sm border-t border-line pt-16 pb-28 md:pb-10">
       <div className="max-w-6xl mx-auto px-6 md:px-8">
         <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-10">
           <div className="col-span-2">
             <div className="flex items-center gap-3">
               <span className="w-9 h-9 rounded-full border border-gold/70 flex items-center justify-center text-gold font-teluguDisplay text-lg">
-                వి
+                VSP
               </span>
               <span className="font-teluguDisplay text-lg text-ivory">
                 {siteConfig.brandTelugu}

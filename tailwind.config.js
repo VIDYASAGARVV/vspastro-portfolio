@@ -9,7 +9,7 @@ module.exports = {
       colors: {
         night: "#12112B",
         elevated: "#1B1A40",
-        elevated2: "#242256",
+        elevated2: "#7776a2",
         gold: "#C9A24B",
         goldSoft: "#E7CD8A",
         vermilion: "#B4453A",
