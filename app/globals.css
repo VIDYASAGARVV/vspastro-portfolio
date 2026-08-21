@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #12112B;
+  color: #F4EFE1;
+}
+
+::selection {
+  background: #C9A24B;
+  color: #12112B;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #12112B;
+}
+::-webkit-scrollbar-thumb {
+  background: #33305E;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C9A24B;
+}
+
+/* Fine gold hairline used as section dividers */
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 162, 75, 0.5), transparent);
+}
+
+/* Star field texture used behind the hero */
+.star-field {
+  background-image: radial-gradient(rgba(244, 239, 225, 0.55) 1px, transparent 1px),
+    radial-gradient(rgba(244, 239, 225, 0.35) 1px, transparent 1px);
+  background-size: 90px 90px, 130px 130px;
+  background-position: 0 0, 45px 65px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
