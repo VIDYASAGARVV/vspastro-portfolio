@@ -69,6 +69,7 @@ const PLANETS = [
     driftDuration: "65s",
     spinDuration: "18s",
   },
+  
 ];
 
 export default function GalaxyBackground() {
