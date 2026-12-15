@@ -2,55 +2,50 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
+body { background-color: #12112B; color: #F4EFE1; }
+::selection { background: #C9A24B; color: #12112B; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #12112B; }
+::-webkit-scrollbar-thumb { background: #33305E; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #C9A24B; }
+.hairline { height: 1px; background: linear-gradient(90deg, transparent, rgba(201,162,75,.5), transparent); }
 
-body {
-  background-color:  #C9A24B;
-  color: #F4EFE1;
-}
+/* ---------- Report (paper) ---------- */
+.rpage { background: #fff; color: #1a1833; border-radius: 16px; padding: 26px 26px 16px; margin: 0 auto 20px; max-width: 860px; box-shadow: 0 10px 40px -12px rgba(0,0,0,.6); }
+.rpage-head { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; color: #7a6224; border-bottom: 1px solid #e6dcc0; padding-bottom: 8px; margin-bottom: 14px; }
+.rpage-foot { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; color: #6b678f; border-top: 1px solid #ece6d2; padding-top: 8px; margin-top: 18px; }
+.rtitle { font-size: 22px; font-weight: 700; color: #1b1a40; margin-bottom: 12px; }
+.rh { font-size: 15px; font-weight: 700; color: #7a6224; margin: 14px 0 6px; }
+.rp { font-size: 13.5px; line-height: 1.7; color: #2a2850; margin: 6px 0; }
+.rkv { display: grid; grid-template-columns: 1fr; column-gap: 28px; }
+@media (min-width: 640px) { .rkv { grid-template-columns: 1fr 1fr; } }
+.rkv > div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed #e3dcc6; font-size: 13px; }
+.rkv span:first-child { color: #6b678f; } .rkv span:last-child { font-weight: 600; text-align: right; color: #1b1a40; }
+.rtable { width: 100%; border-collapse: collapse; font-size: 12px; margin: 8px 0; }
+.rtable th { background: #f3ead0; color: #4d3f13; text-align: left; padding: 6px 8px; border: 1px solid #e3d6ad; }
+.rtable td { padding: 5px 8px; border: 1px solid #ece4cc; vertical-align: top; }
+.rtable tr { break-inside: avoid; }
+.rcall { border-radius: 10px; padding: 10px 14px; margin: 10px 0; border-left: 4px solid; break-inside: avoid; }
+.rcall.good { background: #eef8f0; border-color: #3a9a5b; } .rcall.warn { background: #fdf1ef; border-color: #b4453a; } .rcall.info { background: #f6f2e4; border-color: #c9a24b; }
+.rcall b { display: block; font-size: 13.5px; color: #1b1a40; margin-bottom: 2px; }
+.rcall p { font-size: 13px; line-height: 1.65; color: #2a2850; margin: 0; }
+.rul { margin: 6px 0 6px 18px; list-style: disc; font-size: 13px; line-height: 1.65; color: #2a2850; }
+.rcard { border: 1px solid #e3d6ad; border-radius: 12px; padding: 12px 14px; margin: 10px 0; break-inside: avoid; background: #fffdf6; }
+.rchip { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; margin: 2px 4px 2px 0; font-weight: 600; }
+.rchip.l0 { background: #fde4e0; color: #8f2a20; } .rchip.l1 { background: #f6efd2; color: #6e5a12; } .rchip.l2 { background: #dcf1e3; color: #1f6b3a; }
+.rcover { background: linear-gradient(160deg, #12112B 0%, #242256 100%); color: #F4EFE1; border: 2px solid #C9A24B; }
+.rcover .rkv > div { border-color: rgba(201,162,75,.35); } .rcover .rkv span:first-child { color: #b9b4de; } .rcover .rkv span:last-child { color: #F4EFE1; }
 
-::selection {
-  background: #12112B;
-  color: #12112B;
+@media print {
+  @page { size: A4; margin: 11mm; }
+  html, body { background: #fff !important; color: #1a1833 !important; }
+  .no-print { display: none !important; }
+  .report-wrap { padding: 0 !important; margin: 0 !important; }
+  .rpage { box-shadow: none; border-radius: 0; margin: 0; padding: 0; max-width: none; break-after: page; page-break-after: always; }
+  .rpage:last-child { break-after: auto; page-break-after: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
-
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #12112B;
-}
-::-webkit-scrollbar-thumb {
-  background: #33305E;
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #C9A24B;
-}
-
-/* Fine gold hairline used as section dividers */
-.hairline {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201, 162, 75, 0.5), transparent);
-}
-
-/* Star field texture used behind the hero */
-.star-field {
-  background-image: radial-gradient(rgba(244, 239, 225, 0.55) 1px, transparent 1px),
-    radial-gradient(rgba(244, 239, 225, 0.35) 1px, transparent 1px);
-  background-size: 90px 90px, 130px 130px;
-  background-position: 0 0, 45px 65px;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }
