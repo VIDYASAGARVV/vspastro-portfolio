@@ -32,3 +32,16 @@ npm run build
 ## Method / accuracy
 Lahiri ayanamsa, mean Rahu/Ketu, whole-sign houses, Vimshottari dasha (365.25-day year). Planet positions come from a built-in dependency-free ephemeris (~0.02–0.1°). Births very close to a sign/nakshatra boundary should be cross-checked with Swiss Ephemeris.
 Predictions are rule-based templates — have an astrologer review before selling.
+
+## v3 additions
+- **/rashi-phalalu** — Weekly & monthly Rashi Phalalu for all 12 Moon signs, computed from live planetary transits (Gochar); previous/next week & month; astrologer bio on the side. Telugu / English / Hindi.
+- **/matching** — Marriage matching (Vivaha Ponthana): Ashtakoota 36 gunas + 10 Poruthams (Dasa Koota), Nadi/Bhakoot/Gana/Rajju/Vedha, Mangal dosha comparison and marriage timing. Three methods: by birth details (DOB+time+place), by names (first letter -> nakshatra/pada) or by nakshatra & pada. Free score summary; the full report + PDF unlocks after a Rs.20 UPI payment.
+- **Home page**: Tools section (horoscope / matching / rashi phalalu), astrologer bio with WhatsApp & call buttons.
+- **Print/PDF fix**: reports now flow continuously (no half-empty pages), with page numbers. Real A4 page counts in a test render: Premium+ about 46, baby Premium+ about 41, Premium about 26, Basic about 8.
+
+### Set these in `lib/site-config.js`
+- `payment.upiId` (your real UPI ID), `payment.payeeName`, `payment.matchPrice` (Rs.20), `payment.unlockCode`
+- `bio.photo` (e.g. `/guruji.jpg`, put the file in `public/`); bio texts are in `lib/i18n/site.js` -> `bio`
+
+### About the UPI payment
+The page shows a UPI QR + UPI ID and asks for the 12-digit UPI reference (UTR). **It does not verify the payment automatically** (a static site cannot). Check your bank/UPI app for the payment, or use the unlock code flow (customer sends a screenshot on WhatsApp, you reply with the code). For automatic verification, add Razorpay / Cashfree with a small server function.

@@ -15,7 +15,7 @@ export default function Navbar() {
   }, []);
   const links = [
     ["/#home", s.nav.home], ["/#about", s.nav.about], ["/#services", s.nav.services],
-    ["/horoscope", s.nav.horoscope], ["/#reviews", s.nav.reviews], ["/#footer", s.nav.contact],
+    ["/horoscope", s.nav.horoscope], ["/matching", s.nav.match], ["/rashi-phalalu", s.nav.rashi], ["/#footer", s.nav.contact],
   ];
   const Brand = (
     <Link href="/#home" className="flex items-center gap-3 group">
@@ -30,7 +30,7 @@ export default function Navbar() {
     <header className={`no-print fixed top-0 inset-x-0 z-40 transition-all duration-300 ${scrolled ? "bg-night/90 backdrop-blur border-b border-line shadow-gold" : "bg-night/40 md:bg-transparent backdrop-blur-sm md:backdrop-blur-0"}`}>
       <nav className="max-w-6xl mx-auto flex items-center justify-between px-4 md:px-8 py-3 md:py-4">
         {Brand}
-        <ul className={`hidden md:flex items-center gap-7 ${f.body} text-sm text-ivory/80`}>
+        <ul className={`hidden md:flex items-center gap-5 lg:gap-7 ${f.body} text-sm text-ivory/80`}>
           {links.map(([h, l]) => (<li key={h}><Link href={h} className="hover:text-gold transition-colors">{l}</Link></li>))}
         </ul>
         <div className="flex items-center gap-3">

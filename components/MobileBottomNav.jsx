@@ -2,14 +2,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Home, User, LayoutGrid, Sparkles, Phone } from "lucide-react";
+import { Home, Sparkles, Phone, HeartHandshake, CalendarDays } from "lucide-react";
 import { useSite } from "./LangProvider";
 
 const ITEMS = [
   { id: "home", href: "/#home", key: "home", Icon: Home },
-  { id: "about", href: "/#about", key: "about", Icon: User },
+  { id: "rashi", href: "/rashi-phalalu", key: "rashi", Icon: CalendarDays },
   { id: "horoscope", href: "/horoscope", key: "horoscope", Icon: Sparkles, hot: true },
-  { id: "services", href: "/#services", key: "services", Icon: LayoutGrid },
+  { id: "match", href: "/matching", key: "match", Icon: HeartHandshake },
   { id: "footer", href: "/#footer", key: "contact", Icon: Phone },
 ];
 
@@ -19,12 +19,12 @@ export default function MobileBottomNav() {
   const [active, setActive] = useState("home");
   useEffect(() => {
     if (path !== "/") return;
-    const els = ["home", "about", "services", "footer"].map((i) => document.getElementById(i)).filter(Boolean);
+    const els = ["home", "footer"].map((i) => document.getElementById(i)).filter(Boolean);
     const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: "-40% 0px -50% 0px" });
     els.forEach((e) => io.observe(e));
     return () => io.disconnect();
   }, [path]);
-  const cur = path === "/horoscope" ? "horoscope" : active;
+  const cur = path === "/horoscope" ? "horoscope" : path === "/matching" ? "match" : path === "/rashi-phalalu" ? "rashi" : active;
   return (
     <nav className="no-print md:hidden fixed bottom-0 inset-x-0 z-40 bg-elevated/95 backdrop-blur border-t border-line" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
       <ul className="flex items-stretch justify-between px-1">

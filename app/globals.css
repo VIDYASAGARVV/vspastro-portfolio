@@ -38,12 +38,21 @@ body { background-color: #12112B; color: #F4EFE1; }
 .rcover .rkv > div { border-color: rgba(201,162,75,.35); } .rcover .rkv span:first-child { color: #b9b4de; } .rcover .rkv span:last-child { color: #F4EFE1; }
 
 @media print {
-  @page { size: A4; margin: 11mm; }
+  @page { size: A4; margin: 12mm 12mm 15mm; @bottom-center { content: counter(page) " / " counter(pages); font-size: 9pt; color: #6b678f; } }
   html, body { background: #fff !important; color: #1a1833 !important; }
   .no-print { display: none !important; }
   .report-wrap { padding: 0 !important; margin: 0 !important; }
-  .rpage { box-shadow: none; border-radius: 0; margin: 0; padding: 0; max-width: none; break-after: page; page-break-after: always; }
-  .rpage:last-child { break-after: auto; page-break-after: auto; }
+  /* continuous flow: no forced page break per section, so pages are filled */
+  .rpage { box-shadow: none; border-radius: 0; margin: 0 0 6mm; padding: 0; max-width: none; break-after: auto; page-break-after: auto; }
+  .rpage-head, .rpage-foot { display: none; }
+  .rtitle { break-after: avoid; page-break-after: avoid; margin: 5mm 0 3mm; padding-top: 3mm; border-top: 1.5px solid #c9a24b; font-size: 17pt; }
+  .rh { break-after: avoid; page-break-after: avoid; font-size: 13pt; margin: 16px 0 8px; }
+  .rp { font-size: 11.5pt; line-height: 1.85; margin: 7px 0; }
+  .rkv > div { font-size: 11pt; padding: 6px 0; break-inside: avoid; }
+  .rtable { font-size: 10.5pt; } .rtable th, .rtable td { padding: 6px 8px; } .rtable tr, .rcall, .rcard, figure { break-inside: avoid; page-break-inside: avoid; }
+  .rcall p, .rul { font-size: 11pt; line-height: 1.8; } .rcall b { font-size: 12pt; } .rcall { padding: 12px 16px; margin: 12px 0; }
+  .rcover { break-after: page; page-break-after: always; min-height: 250mm; }
+  .rcover + .rpage .rtitle { border-top: 0; margin-top: 0; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 @media (prefers-reduced-motion: reduce) {
